@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #14161a;
+  --color-paper: #faf8f3;
+  --color-accent: #1d4ed8;
+  --color-accent-soft: #dbeafe;
+  --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); }
+
+.field {
+  width: 100%;
+  border: 1.5px solid #d6d0c2;
+  border-radius: 0.75rem;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  outline: none;
+}
+.field:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px var(--color-accent-soft); }
+textarea.field { font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.55; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-radius: 0.65rem; padding: 0.55rem 1.05rem;
+  font-weight: 600; font-size: 0.9rem; cursor: pointer;
+  border: 1.5px solid var(--color-ink); background: var(--color-ink); color: #fff;
+  transition: transform .08s ease, background .15s ease;
+}
+.btn:hover { background: #262a31; }
+.btn:active { transform: translateY(1px); }
+.btn-ghost { background: transparent; color: var(--color-ink); }
+.btn-ghost:hover { background: #efe9db; }
+.btn[aria-pressed="true"] { background: var(--color-accent); border-color: var(--color-accent); }
+
+.prose-ink h1 { font-size: 1.9rem; font-weight: 800; margin: .6em 0 .4em; }
+.prose-ink h2 { font-size: 1.45rem; font-weight: 700; margin: .8em 0 .35em; }
+.prose-ink h3 { font-size: 1.15rem; font-weight: 700; margin: .8em 0 .3em; }
+.prose-ink p { margin: .55em 0; line-height: 1.65; }
+.prose-ink ul, .prose-ink ol { margin: .55em 0 .55em 1.4em; line-height: 1.65; }
+.prose-ink ul { list-style: disc; } .prose-ink ol { list-style: decimal; }
+.prose-ink a { color: var(--color-accent); text-decoration: underline; }
+.prose-ink code { font-family: var(--font-mono); background: #efe9db; padding: .1em .35em; border-radius: .3rem; font-size: .88em; }
+.prose-ink pre { background: #14161a; color: #f3f0e6; padding: 1rem; border-radius: .75rem; overflow-x: auto; margin: .8em 0; }
+.prose-ink pre code { background: transparent; padding: 0; color: inherit; }
+.prose-ink blockquote { border-left: 3px solid var(--color-accent); padding-left: 1rem; color: #44403a; margin: .8em 0; }
+.prose-ink table { border-collapse: collapse; margin: .8em 0; }
+.prose-ink th, .prose-ink td { border: 1px solid #d6d0c2; padding: .45rem .8rem; }
+.prose-ink img { max-width: 100%; border-radius: .5rem; }
