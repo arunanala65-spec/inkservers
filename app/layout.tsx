@@ -38,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {c.name.replace(" Tools", "")}
                 </Link>
               ))}
+              <Link href="/guides/" className="hover:text-[#1d4ed8]">Guides</Link>
               <Link href="/about/" className="hover:text-[#1d4ed8]">About</Link>
             </nav>
           </div>

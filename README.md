@@ -52,8 +52,13 @@ npm run build   # static export to out/
   www → apex). GSC Domain property verified; sitemap submitted
   (initial status "Couldn't fetch", sitemap itself healthy).
 
+## Repository
+
+- GitHub: https://github.com/arunanala65-spec/inkservers (public, main branch, commit eea86e5 — 30 tools)
+- Vercel project `inkservers` linking to this repo is in progress (browser task, 11 Dec 2026 morning) so pushes to main auto-deploy.
+
 ## Roadmap
 
-- Tutorials / long-tail content, analytics, GitHub repo + auto-deploy
+- Tutorials / long-tail content
 - Phase 4: AdSense, affiliate placements, premium (batch processing,
   saved presets)
