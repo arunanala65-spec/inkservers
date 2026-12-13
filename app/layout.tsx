@@ -38,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {c.name.replace(" Tools", "")}
                 </Link>
               ))}
+              <Link href="/bug-bounty/" className="hover:text-[#1d4ed8]">Bug Bounty</Link>
               <Link href="/guides/" className="hover:text-[#1d4ed8]">Guides</Link>
               <Link href="/about/" className="hover:text-[#1d4ed8]">About</Link>
             </nav>
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-[#55534c] flex flex-wrap gap-x-8 gap-y-3 items-center justify-between">
             <p><strong className="text-[#14161a]">InkServers</strong> — Free tools. No hassle. Fast · Free · No registration required.</p>
             <nav className="flex gap-5" aria-label="Footer">
+              <Link href="/bug-bounty/" className="hover:text-[#1d4ed8]">Bug Bounty</Link>
               <Link href="/about/" className="hover:text-[#1d4ed8]">About</Link>
               <Link href="/privacy-policy/" className="hover:text-[#1d4ed8]">Privacy Policy</Link>
               <Link href="/terms/" className="hover:text-[#1d4ed8]">Terms</Link>
