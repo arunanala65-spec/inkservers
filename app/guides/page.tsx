@@ -4,10 +4,10 @@ import { guides } from "@/lib/guides";
 import { SITE } from "@/lib/tools";
 
 export const metadata: Metadata = {
-  title: "Guides | InkServers",
+  title: "Guides",
   description: "Practical how-to guides for the tools on InkServers — decode a JWT, check MX records, write cron expressions, and more.",
   alternates: { canonical: `${SITE}/guides/` },
-  openGraph: { title: "Guides | InkServers", description: "Practical how-to guides for InkServers tools.", url: `${SITE}/guides/`, images: ["/opengraph-image"] },
+  openGraph: { title: "Guides", description: "Practical how-to guides for InkServers tools.", url: `${SITE}/guides/`, images: ["/opengraph-image"] },
 };
 
 export default function GuidesPage() {

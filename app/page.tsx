@@ -1,10 +1,41 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import HomeSearch from "@/components/HomeSearch";
 import { categories, toolsInCategory } from "@/lib/tools";
+import { SITE } from "@/lib/tools";
+
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: { url: `${SITE}/`, type: "website" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "InkServers",
+      description: "Simple, fast, and free online tools for developers, creators, and everyone. No registration, privacy friendly, everything runs in your browser.",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE}/#organization`,
+      name: "InkServers",
+      url: `${SITE}/`,
+      logo: `${SITE}/icon.svg`,
+    },
+  ],
+};
 
 export default function Home() {
   return (
     <div className="mx-auto max-w-6xl px-4">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="py-14 sm:py-20 text-center">
         <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#1d4ed8]">Free Online Utilities</p>
         <h1 className="mt-3 text-4xl sm:text-6xl font-black tracking-tight">Your Everyday Toolkit.</h1>

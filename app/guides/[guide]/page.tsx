@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ guide: st
   const guide = guideBySlug(slug);
   if (!guide) return {};
   return {
-    title: `${guide.title} | InkServers`,
+    title: guide.title,
     description: guide.short,
     keywords: guide.keywords,
     alternates: { canonical: `${SITE}/guides/${guide.slug}/` },
