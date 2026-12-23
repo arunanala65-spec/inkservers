@@ -347,7 +347,7 @@ export default function AiImageDetector() {
     setStatus(
       pct === 100
         ? `${label} ready — running the model on your device…`
-        : `Downloading ${label}${pct !== null ? ` — ${pct}%` : ` — ${mb.toFixed(0)} MB`} (one-time, then cached)`
+        : `Downloading ${label}${pct !== null ? ` — ${pct}%` : ""} (one-time, then cached)`
     );
   }, []);
 
@@ -355,7 +355,7 @@ export default function AiImageDetector() {
     if (!file || busy) return;
     setBusy(true); setError("");
     try {
-      const score = await runPrimary(file, onProgress("the 44 MB detector model"));
+      const score = await runPrimary(file, onProgress("the detector model"));
       setScores((s) => [...s.filter((x) => !x.name.startsWith("Primary")), { name: "Primary model (Tamarillo tiny)", score }]);
       setStatus("");
     } catch (e) {
@@ -368,7 +368,7 @@ export default function AiImageDetector() {
     if (!file || busy) return;
     setBusy(true); setError("");
     try {
-      const score = await runDeep(file, onProgress("the 181 MB deep-check model"));
+      const score = await runDeep(file, onProgress("the deep-check model"));
       setScores((s) => [...s.filter((x) => !x.name.startsWith("Deep")), { name: "Deep check (Smaug)", score }]);
       setStatus("");
     } catch (e) {
@@ -433,15 +433,15 @@ export default function AiImageDetector() {
         <div className="mt-6">
           <h3 className="font-bold">2 · AI model check (runs in your browser)</h3>
           <p className="mt-1 text-sm text-[#55534c]">
-            The first check downloads the detector model once (44 MB, cached afterwards) — mind mobile data.
+            The first check loads the detector model once and caches it for next time.
             Your image is analyzed on-device and is never uploaded.
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" className="btn" disabled={busy} onClick={() => void checkPrimary()}>
-              {scores.some((s) => s.name.startsWith("Primary")) ? "Re-run model check" : "Check with AI model (44 MB)"}
+              {scores.some((s) => s.name.startsWith("Primary")) ? "Re-run model check" : "Check with AI model"}
             </button>
             <button type="button" className="btn btn-ghost" disabled={busy} onClick={() => void checkDeep()}>
-              Deep check — second model (181 MB)
+              Deep check — second model
             </button>
           </div>
           {status && <p className="mt-3 text-sm" role="status">{status}</p>}
