@@ -4,6 +4,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { md5 } from "js-md5";
 import ToolWidget2 from "./ToolWidget2";
+import dynamic from "next/dynamic";
+
+const AiImageDetector = dynamic(() => import("./AiImageDetector"), {
+  ssr: false,
+  loading: () => (
+    <section className="rounded-2xl border border-[#e3ddcd] bg-white p-5 sm:p-6 shadow-sm" aria-label="Tool">
+      <p className="text-[#55534c]">Loading detector…</p>
+    </section>
+  ),
+});
 
 function CopyButton({ text, label = "Copy" }: { text: string; label?: string }) {
   const [done, setDone] = useState(false);
@@ -495,6 +505,7 @@ export default function ToolWidget({ slug }: { slug: string }) {
     case "qr-code-generator": return <QrTool />;
     case "markdown-editor": return <MarkdownTool />;
     case "image-converter": return <ImageTool />;
+    case "ai-image-detector": return <AiImageDetector />;
     default: return <ToolWidget2 slug={slug} />;
   }
 }

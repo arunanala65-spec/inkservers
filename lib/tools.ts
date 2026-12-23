@@ -447,6 +447,26 @@ export const tools: Tool[] = [
       privacyFaq,
     ],
   },
+  {
+    slug: "ai-image-detector", name: "AI Image Detector", category: "image",
+    short: "Check whether an image is AI-generated using provenance metadata and an on-device AI model.",
+    keywords: "ai image detector, ai generated image checker, detect ai image, is this image ai, fake image detector",
+    intro: "Is that photo real or AI-generated? This detector checks two kinds of evidence: provenance metadata inside the file (C2PA Content Credentials, IPTC AI tags, Stable Diffusion / ComfyUI parameters, camera EXIF) and a real machine-learning classifier that runs in your browser. An optional deep check adds a second, larger model — the two models' blind spots rarely overlap. Your image is never uploaded.",
+    howTo: [
+      "Drop an image or click to choose one — metadata and provenance evidence appears instantly.",
+      "Run the AI model check (one-time 44 MB model download, cached afterwards; mind mobile data).",
+      "Read the verdict band: below 0.10 leans real, 0.10–0.70 is uncertain, above 0.70 leans AI.",
+      "Still unsure? Run the optional deep check with a second model (181 MB download).",
+    ],
+    example: { input: "portrait.jpg from social media", output: "No metadata found · AI score 0.986 → Likely AI-generated" },
+    faq: [
+      { q: "How accurate is this AI image detector?", a: "No detector is 100% accurate, and anyone claiming otherwise is selling something. This tool combines file provenance (which is hard evidence when present) with ML classifiers trained to separate real photos from AI generations, and it shows an honest 'uncertain' band instead of fake precision. Heavy edits, screenshots, illustrations, anime, and brand-new generators are the hardest cases." },
+      { q: "Why does the model check download 44 MB?", a: "The classifier itself runs on your device, so the model weights have to reach your browser once. They are cached afterwards, so later checks start immediately. The trade-off is privacy: unlike upload-based detectors, your image never leaves your device." },
+      { q: "What is C2PA / Content Credentials?", a: "An open provenance standard adopted by Google, OpenAI, Adobe, and camera makers. When an image carries a C2PA manifest or an IPTC 'trainedAlgorithmicMedia' tag, the file itself declares it was AI-generated or AI-edited — the strongest evidence a detector can find. Absence of metadata proves nothing, because social platforms strip it." },
+      { q: "Can it detect Midjourney, DALL·E, Flux, or Nano Banana images?", a: "The models are trained across many generators, and the metadata scan recognizes generator names and generation parameters when they survive in the file. Detection is strongest on unedited originals and weakest on heavily compressed or cropped reposts." },
+      { q: "Is my image uploaded anywhere?", a: "No. Both the metadata scan and the ML models run entirely in your browser. Only the model files are downloaded (from Hugging Face's CDN); your image is never sent to InkServers or any third party." },
+    ],
+  },
 ];
 
 export const toolBySlug = (slug: string) => tools.find((t) => t.slug === slug);
